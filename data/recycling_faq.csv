@@ -1,0 +1,42 @@
+﻿question,answer
+What is waste classification?,Waste classification is the process of sorting waste into different categories based on its material or type. This helps people identify how waste should be handled and whether it may be suitable for recycling.
+Why is waste classification important?,Waste classification helps separate recyclable materials from general waste. It can reduce contamination and make recycling easier.
+What are the six waste categories supported by this project?,"The six categories are plastic, paper, cardboard, glass, metal, and organic waste."
+What is recyclable waste?,"Recyclable waste consists of materials that can be collected and processed into new products. Common examples include certain plastics, paper, cardboard, glass, and metals."
+Should all waste be recycled?,No. Not every item can be recycled through every recycling programme. The material condition and the facilities available determine whether an item is accepted.
+How should I prepare waste before recycling?,"Separate different materials, remove leftover food or liquid when possible, and follow the preparation instructions provided by your local recycling facility."
+What is plastic waste?,"Plastic waste includes discarded items made from plastic, such as bottles, containers, packaging, and bags."
+Are all types of plastic recyclable?,No. Recyclability depends on the type of plastic and the recycling programme. Check the recycling instructions or ask the facility before disposing of an item.
+How should I prepare plastic bottles for recycling?,"Empty the bottle, rinse it if necessary, and allow it to dry. Follow your local facility's instructions about caps and labels."
+Can dirty plastic containers be recycled?,Containers with food or liquid residue may contaminate other recyclables. Empty and clean them when possible before placing them in a recycling collection.
+What is paper waste?,"Paper waste includes discarded newspapers, magazines, office paper, and other paper-based materials."
+Can wet paper be recycled?,Wet or heavily contaminated paper is generally unsuitable for ordinary paper recycling because moisture and contamination can damage the material.
+Can newspapers be recycled?,Yes. Newspapers are commonly accepted by paper recycling programmes when they are clean and dry.
+Can tissue paper be recycled?,"Used tissue paper is generally not accepted in ordinary paper recycling because it may contain moisture, dirt, or other contamination."
+What is cardboard waste?,Cardboard waste includes packaging boxes and other thick paper-based materials used for storage and shipping.
+How should I prepare cardboard boxes for recycling?,"Remove leftover materials, flatten the boxes, and keep them clean and dry before sending them for recycling."
+Can pizza boxes be recycled?,"Clean parts of pizza boxes may be recyclable, but greasy or food-contaminated sections are generally unsuitable for paper recycling. Separate the clean and dirty sections when possible."
+What is glass waste?,"Glass waste includes discarded glass bottles, jars, and other glass containers."
+Can broken glass be recycled?,"Some recycling programmes accept certain types of broken glass, while others do not. Handle broken glass carefully and check with the facility before bringing it there."
+Should glass bottles be washed before recycling?,Empty glass bottles and rinse them when necessary to remove food or liquid residue. Follow the facility's preparation requirements.
+Can mirrors and window glass be recycled with bottles?,Not necessarily. Mirrors and window glass may have different compositions from ordinary glass containers and may require specialised collection.
+What is metal waste?,Metal waste includes discarded items made from materials such as aluminium and steel. Examples include beverage cans and some metal food containers.
+Can aluminium cans be recycled?,Yes. Aluminium beverage cans are commonly recyclable. Empty and rinse them when necessary before placing them in a collection point.
+Can food cans be recycled?,Many metal food cans can be recycled after they have been emptied and cleaned. Check whether your local facility accepts them.
+Should I recycle rusty metal?,"Some recycling facilities accept rusty metal, while others may have restrictions. Check with the facility before disposing of it."
+What is organic waste?,"Organic waste consists of biodegradable materials from plants and animals, such as fruit peels, vegetable scraps, and leftover food."
+Can fruit peels be recycled?,"Fruit peels are organic waste. They may be suitable for composting or organic waste collection, depending on the available programme."
+What is composting?,Composting is the natural process of breaking down organic materials into a nutrient-rich substance that can improve soil.
+Can meat and fish scraps be composted?,"Some composting systems accept meat and fish scraps, but ordinary home composting systems may attract pests or cause odours. Follow the instructions of your composting programme."
+Why should organic waste be separated?,Separating organic waste can make composting easier and reduce the amount of biodegradable material sent to general waste.
+What should I do if I cannot identify a waste item?,"Check the item's material label or packaging information. If you are still unsure, consult a recycling facility instead of guessing its category."
+What is a recycling facility?,"A recycling facility is a location where recyclable materials are collected, sorted, processed, or prepared for further recycling."
+How can I find a recycling facility near me?,You can use a location-based application that accesses your device's location to display nearby recycling facilities.
+What is geolocation?,Geolocation is the process of identifying the geographical position of a device or user. It can use technologies such as GPS to determine location.
+How does GPS help find recycling facilities?,GPS can determine the user's approximate geographical coordinates. An application can compare those coordinates with stored facility locations to identify nearby options.
+What is the Haversine formula?,The Haversine formula calculates the great-circle distance between two points on Earth using their latitude and longitude coordinates.
+Will every recycling facility accept all six waste categories?,No. Different facilities accept different materials. Users should check the accepted materials and operating information before visiting.
+Why should recyclable materials be clean and dry?,Clean and dry materials are less likely to contaminate other recyclables and are generally easier for recycling facilities to handle.
+What is the purpose of the proposed RecycleAssist application?,RecycleAssist is a proposed mobile application that uses a Convolutional Neural Network to classify waste images and geolocation to help users find nearby recycling facilities.
+Does the proposed application use CNN for waste classification?,"Yes. The proposed application uses a Convolutional Neural Network, or CNN, to classify waste images into six categories: plastic, paper, cardboard, glass, metal, and organic waste."
+What are the limitations of AI-based waste classification?,"Classification results may be affected by poor lighting, unusual camera angles, dirty objects, overlapping materials, and waste categories that were not included in the training dataset."
