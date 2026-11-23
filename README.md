@@ -102,7 +102,7 @@ The chatbot follows a simple user-request and response process.
 1. Clone this repository:
 
    ```bash
-   git clone https://github.com/YOUR-USERNAME/csc649-groupXX-recycleassist.git
+   git clone https://github.com/Adamniel69/csc649-groupXX-recycleassist.git
    ```
 
 2. Open the project in your Java IDE.
