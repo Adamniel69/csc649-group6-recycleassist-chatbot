@@ -29,9 +29,9 @@ It also covers recycling practices, waste preparation, GPS, geolocation, recycli
 | Name | GitHub Username | Role |
 |---|---|---|
 | Member 1 | Adam | Project Leader / Backend |
-| Member 2 | Raja | Dataset Development |
-| Member 3 | Arif | Frontend Development |
-| Member 4 | Nurman | Testing and Documentation |
+| Member 2 | Raja | Frontend Developer |
+| Member 3 | Nurman | Backend Developer / Model Integrator |
+| Member 4 | Arif  | Domain Specialist |
 
 Replace the sample details with your actual group members and their assigned roles.
 
