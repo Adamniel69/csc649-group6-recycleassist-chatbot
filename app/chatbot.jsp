@@ -64,6 +64,40 @@
             white-space: pre-wrap;
             overflow-wrap: anywhere;
         }
+
+        .chat-form {
+            margin-top: 18px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 90px;
+            resize: vertical;
+            padding: 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font: inherit;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+
+        button {
+            margin-top: 12px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background: #4f46e5;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4338ca;
+        }
     </style>
 </head>
 <body>
@@ -99,6 +133,15 @@
                 }
             %>
         </section>
+
+        <form class="chat-form" action="ChatbotServlet" method="post">
+            <textarea
+                name="question"
+                placeholder="Ask a question about recycling..."
+                required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
     </main>
 </body>
 </html>
