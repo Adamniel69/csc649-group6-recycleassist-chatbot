@@ -1,9 +1,25 @@
 package config;
 
 public final class GeminiConfig {
-    private GeminiConfig() {}
+
+    private static final String MODEL = "gemini-2.5-flash-lite";
+
+    private GeminiConfig() {
+    }
 
     public static String getApiKey() {
-        return System.getenv("GEMINI_API_KEY");
+        String apiKey = System.getenv("GEMINI_API_KEY");
+
+        if (apiKey == null || apiKey.isBlank()) {
+            throw new IllegalStateException(
+                    "GEMINI_API_KEY environment variable is not set."
+            );
+        }
+
+        return apiKey;
+    }
+
+    public static String getModel() {
+        return MODEL;
     }
 }
