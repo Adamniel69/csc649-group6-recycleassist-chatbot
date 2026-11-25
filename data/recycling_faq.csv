@@ -1,4 +1,4 @@
-﻿question,answer
+question,answer
 What is waste classification?,Waste classification is the process of sorting waste into different categories based on its material or type. This helps people identify how waste should be handled and whether it may be suitable for recycling.
 Why is waste classification important?,Waste classification helps separate recyclable materials from general waste. It can reduce contamination and make recycling easier.
 What are the six waste categories supported by this project?,"The six categories are plastic, paper, cardboard, glass, metal, and organic waste."
@@ -6,9 +6,9 @@ What is recyclable waste?,"Recyclable waste consists of materials that can be co
 Should all waste be recycled?,No. Not every item can be recycled through every recycling programme. The material condition and the facilities available determine whether an item is accepted.
 How should I prepare waste before recycling?,"Separate different materials, remove leftover food or liquid when possible, and follow the preparation instructions provided by your local recycling facility."
 What is plastic waste?,"Plastic waste includes discarded items made from plastic, such as bottles, containers, packaging, and bags."
-Are all types of plastic recyclable?,No. Different plastics have different recycling requirements. Check the recycling symbol and confirm which types your local recycling facility accepts."
-How should I prepare plastic bottles for recycling?,"Empty the bottle and rinse away leftover contents if needed. Follow your local recycling programme's instructions about bottle caps and labels."
-Can dirty plastic containers be recycled?"Remove leftover food and liquid from plastic containers. A quick rinse may help reduce contamination, but follow your local recycling programme's requirements."
+Are all types of plastic recyclable?,No. Different plastics have different recycling requirements. Check the recycling symbol and confirm which types your local recycling facility accepts.
+How should I prepare plastic bottles for recycling?,Empty the bottle and rinse away leftover contents if needed. Follow your local recycling programme's instructions about bottle caps and labels.
+Can dirty plastic containers be recycled?,"Remove leftover food and liquid from plastic containers. A quick rinse may help reduce contamination, but follow your local recycling programme's requirements."
 What is paper waste?,"Paper waste includes discarded newspapers, magazines, office paper, and other paper-based materials."
 Can wet paper be recycled?,Wet or heavily contaminated paper is generally unsuitable for ordinary paper recycling because moisture and contamination can damage the material.
 Can newspapers be recycled?,Yes. Newspapers are commonly accepted by paper recycling programmes when they are clean and dry.
@@ -17,7 +17,7 @@ What is cardboard waste?,Cardboard waste includes packaging boxes and other thic
 How should I prepare cardboard boxes for recycling?,"Remove leftover materials, flatten the boxes, and keep them clean and dry before sending them for recycling."
 Can pizza boxes be recycled?,"Clean parts of pizza boxes may be recyclable, but greasy or food-contaminated sections are generally unsuitable for paper recycling. Separate the clean and dirty sections when possible."
 What is glass waste?,"Glass waste includes discarded glass bottles, jars, and other glass containers."
-Can broken glass be recycled?,"Some recycling programmes accept certain types of broken glass, while others do not. Handle broken glass carefully and check with the facility before bringing it there."
+Can broken glass be recycled?,"Some facilities accept certain types of broken glass, while others do not. Do not place broken glass in ordinary recycling bins unless the facility specifically allows it."
 Should glass bottles be washed before recycling?,Empty glass bottles and rinse them when necessary to remove food or liquid residue. Follow the facility's preparation requirements.
 Can mirrors and window glass be recycled with bottles?,Not necessarily. Mirrors and window glass may have different compositions from ordinary glass containers and may require specialised collection.
 What is metal waste?,Metal waste includes discarded items made from materials such as aluminium and steel. Examples include beverage cans and some metal food containers.
@@ -41,12 +41,12 @@ What is the purpose of the proposed RecycleAssist application?,RecycleAssist is 
 Does the proposed application use CNN for waste classification?,"Yes. The proposed application uses a Convolutional Neural Network, or CNN, to classify waste images into six categories: plastic, paper, cardboard, glass, metal, and organic waste."
 What are the limitations of AI-based waste classification?,"Classification results may be affected by poor lighting, unusual camera angles, dirty objects, overlapping materials, and waste categories that were not included in the training dataset."
 How should I handle plastic bags before recycling?,"Plastic bags should be clean and dry before recycling. Some recycling programmes do not accept plastic bags through ordinary collection, so check with your local facility."
-Can I place different recyclable materials together?,"Different materials should be separated according to the recycling programme's instructions. Keeping materials sorted can make collection and processing easier."
+Can I place different recyclable materials together?,Different materials should be separated according to the recycling programme's instructions. Keeping materials sorted can make collection and processing easier.
 What should I check before visiting a recycling facility?,"Check the facility's accepted materials, operating hours, location, and drop-off requirements before visiting."
-Can AI classification confirm whether an item is recyclable?,"No. AI classification provides a predicted waste category. It does not guarantee that an item is recyclable or accepted by a particular facility."
-What should I do with waste outside the six supported categories?,"The application does not classify waste outside its six supported categories. Check the item's material information or consult your local waste management authority."
-Should I remove labels from plastic bottles before recycling?,"Follow your local recycling programme's instructions. Some programmes accept bottles with labels, while others may require labels to be removed."
-Can broken glass be placed in recycling bins?,"Do not place broken glass in ordinary recycling bins unless the facility specifically accepts it. Handle broken glass carefully and follow local disposal instructions."
-Why should recyclable containers be emptied before disposal?,"Emptying containers helps reduce leftover food and liquid that can contaminate other recyclable materials."
-Can wet paper be recycled?,"Wet or heavily soiled paper is generally unsuitable for paper recycling because moisture and contamination can affect the recycling process."
+Can AI classification confirm whether an item is recyclable?,No. AI classification provides a predicted waste category. It does not guarantee that an item is recyclable or accepted by a particular facility.
+What should I do with waste outside the six supported categories?,The application does not classify waste outside its six supported categories. Check the item's material information or consult your local waste management authority.
+Should I remove labels from plastic bottles before recycling?,Follow your local recycling programme's instructions. Some programmes accept bottles with labels, while others may require labels to be removed.
+Can broken glass be placed in recycling bins?,Do not place broken glass in ordinary recycling bins unless the facility specifically accepts it. Handle broken glass carefully and follow local disposal instructions.
+Why should recyclable containers be emptied before disposal?,Emptying containers helps reduce leftover food and liquid that can contaminate other recyclable materials.
+Can wet paper be recycled?,Wet or heavily soiled paper is generally unsuitable for paper recycling because moisture and contamination can affect the recycling process.
 Why is it important to check recycling symbols on packaging?,"Recycling symbols can provide information about the material used in packaging. However, a symbol does not guarantee that your local recycling facility accepts the item."
