@@ -1,136 +1,153 @@
 package service;
 
 import config.GeminiConfig;
-
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class GeminiApi {
 
-    private final HttpClient httpClient = HttpClient.newHttpClient();
+    private final HttpClient httpClient;
 
-    public String generateContent(String prompt) throws Exception {
+    public GeminiApi() {
+        this.httpClient = HttpClient.newBuilder()
+                .connectTimeout(Duration.ofSeconds(20))
+                .build();
+    }
+
+    public String generateContent(String prompt)
+            throws IOException, InterruptedException {
 
         String apiKey = GeminiConfig.getApiKey();
+        String model = GeminiConfig.getModel();
 
-        String body = "{\"contents\":[{\"parts\":[{\"text\":\""
-                + escapeJson(prompt) + "\"}]}]}";
+        String requestBody = "{\"contents\":[{\"parts\":[{\"text\":\""
+                + escapeJson(prompt)
+                + "\"}]}]}";
 
-        String url = "https://generativelanguage.googleapis.com/v1beta/models/"
-                + GeminiConfig.getModel()
-                + ":generateContent?key=" + apiKey;
+        String endpoint = "https://generativelanguage.googleapis.com/v1beta/models/"
+                + model
+                + ":generateContent?key="
+                + apiKey;
 
-        HttpRequest apiRequest = HttpRequest.newBuilder()
-                .uri(URI.create(url))
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(endpoint))
+                .timeout(Duration.ofSeconds(60))
                 .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofString(
-                        body, StandardCharsets.UTF_8))
+                .POST(HttpRequest.BodyPublishers.ofString(requestBody))
                 .build();
 
-        HttpResponse<String> apiResponse = httpClient.send(
-                apiRequest,
-                HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8)
+        HttpResponse<String> response = httpClient.send(
+                request,
+                HttpResponse.BodyHandlers.ofString()
         );
 
-        if (apiResponse.statusCode() < 200
-                || apiResponse.statusCode() >= 300) {
+        if (response.statusCode() < 200 || response.statusCode() >= 300) {
             throw new IOException(
-                    "Gemini API returned HTTP " + apiResponse.statusCode()
+                    "Gemini API request failed with status "
+                    + response.statusCode()
             );
         }
 
-        String answer = extractJsonString(apiResponse.body(), "text");
+        String answer = extractText(response.body());
 
-        if (answer == null || answer.isBlank()) {
-            throw new IOException(
-                    "Gemini response did not contain generated text."
-            );
+        if (answer.isBlank()) {
+            throw new IOException("Gemini returned an empty response.");
         }
 
         return answer;
     }
 
-    private String escapeJson(String value) {
+    private String escapeJson(String text) {
+        return text
+                .replace("\\", "\\\\")
+                .replace("\"", "\\\"")
+                .replace("\b", "\\b")
+                .replace("\f", "\\f")
+                .replace("\n", "\\n")
+                .replace("\r", "\\r")
+                .replace("\t", "\\t");
+    }
+
+    private String extractText(String json) throws IOException {
+        Pattern pattern = Pattern.compile(
+                "\"text\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\""
+        );
+
+        Matcher matcher = pattern.matcher(json);
         StringBuilder result = new StringBuilder();
 
-        for (char c : value.toCharArray()) {
-            switch (c) {
-                case '"' -> result.append("\\\"");
-                case '\\' -> result.append("\\\\");
-                case '\n' -> result.append("\\n");
-                case '\r' -> result.append("\\r");
-                case '\t' -> result.append("\\t");
-                default -> {
-                    if (c < 0x20) {
-                        result.append(String.format("\\u%04x", (int) c));
-                    } else {
-                        result.append(c);
-                    }
-                }
+        while (matcher.find()) {
+            if (result.length() > 0) {
+                result.append("\n");
             }
+
+            result.append(unescapeJson(matcher.group(1)));
+        }
+
+        if (result.length() == 0) {
+            throw new IOException("Could not find text in the Gemini response.");
         }
 
         return result.toString();
     }
 
-    private String extractJsonString(String json, String key) {
-        String marker = "\"" + key + "\"";
-        int keyIndex = json.indexOf(marker);
+    private String unescapeJson(String text) {
+        StringBuilder result = new StringBuilder();
 
-        if (keyIndex < 0) return null;
+        for (int i = 0; i < text.length(); i++) {
+            char current = text.charAt(i);
 
-        int colon = json.indexOf(':', keyIndex + marker.length());
+            if (current != '\\' || i + 1 >= text.length()) {
+                result.append(current);
+                continue;
+            }
 
-        if (colon < 0) return null;
+            char next = text.charAt(++i);
 
-        int start = json.indexOf('"', colon + 1);
-
-        if (start < 0) return null;
-
-        StringBuilder value = new StringBuilder();
-        boolean escaped = false;
-
-        for (int i = start + 1; i < json.length(); i++) {
-            char c = json.charAt(i);
-
-            if (escaped) {
-                switch (c) {
-                    case 'n' -> value.append('\n');
-                    case 'r' -> value.append('\r');
-                    case 't' -> value.append('\t');
-                    case 'b' -> value.append('\b');
-                    case 'f' -> value.append('\f');
-                    case '"' -> value.append('"');
-                    case '\\' -> value.append('\\');
-                    case '/' -> value.append('/');
-                    case 'u' -> {
-                        if (i + 4 < json.length()) {
-                            value.append((char) Integer.parseInt(
-                                    json.substring(i + 1, i + 5), 16
-                            ));
-                            i += 4;
-                        }
+            switch (next) {
+                case '"':
+                    result.append('"');
+                    break;
+                case '\\':
+                    result.append('\\');
+                    break;
+                case '/':
+                    result.append('/');
+                    break;
+                case 'b':
+                    result.append('\b');
+                    break;
+                case 'f':
+                    result.append('\f');
+                    break;
+                case 'n':
+                    result.append('\n');
+                    break;
+                case 'r':
+                    result.append('\r');
+                    break;
+                case 't':
+                    result.append('\t');
+                    break;
+                case 'u':
+                    if (i + 4 < text.length()) {
+                        String hex = text.substring(i + 1, i + 5);
+                        result.append((char) Integer.parseInt(hex, 16));
+                        i += 4;
                     }
-                    default -> value.append(c);
-                }
-
-                escaped = false;
-
-            } else if (c == '\\') {
-                escaped = true;
-
-            } else if (c == '"') {
-                return value.toString();
-
-            } else {
-                value.append(c);
+                    break;
+                default:
+                    result.append(next);
+                    break;
             }
         }
 
-        return null;
+        return result.toString();
     }
 }
