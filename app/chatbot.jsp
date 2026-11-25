@@ -42,12 +42,38 @@
         }
 
         .chat-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
             min-height: 300px;
-            margin-top: 20px;
+            margin-top: 24px;
             padding: 18px;
             background: #f9fafb;
             border: 1px solid #e5e7eb;
             border-radius: 10px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background: #4f46e5;
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .assistant-message {
+            align-self: flex-start;
+            background: #f3f4f6;
+            color: #1f2937;
+            border-bottom-left-radius: 4px;
         }
 
         .welcome-message {
