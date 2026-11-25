@@ -6,7 +6,10 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class FaqService {
 
@@ -49,6 +52,76 @@ public class FaqService {
         }
 
         return faqList;
+    }
+
+    public String findBestAnswer(String userQuestion, List<FaqEntry> faqList) {
+        if (userQuestion == null || userQuestion.trim().isEmpty()
+                || faqList == null || faqList.isEmpty()) {
+            return null;
+        }
+
+        Set<String> userWords = getKeywords(userQuestion);
+
+        if (userWords.isEmpty()) {
+            return null;
+        }
+
+        FaqEntry bestMatch = null;
+        double highestScore = 0;
+
+        for (FaqEntry entry : faqList) {
+            Set<String> faqWords = getKeywords(entry.getQuestion());
+
+            if (faqWords.isEmpty()) {
+                continue;
+            }
+
+            int matchingWords = 0;
+
+            for (String word : userWords) {
+                if (faqWords.contains(word)) {
+                    matchingWords++;
+                }
+            }
+
+            double score = (double) matchingWords / userWords.size();
+
+            if (score > highestScore) {
+                highestScore = score;
+                bestMatch = entry;
+            }
+        }
+
+        if (highestScore < 0.30 || bestMatch == null) {
+            return null;
+        }
+
+        return bestMatch.getAnswer();
+    }
+
+    private Set<String> getKeywords(String text) {
+        Set<String> words = new HashSet<>();
+
+        String[] tokens = text.toLowerCase()
+                .replaceAll("[^a-z0-9\\s]", " ")
+                .split("\\s+");
+
+        List<String> ignoredWords = Arrays.asList(
+                "a", "an", "the", "is", "are", "was", "were",
+                "what", "how", "why", "when", "where", "which",
+                "can", "could", "should", "would", "do", "does",
+                "did", "i", "we", "you", "they", "it", "my",
+                "your", "me", "to", "of", "in", "on", "for",
+                "and", "or", "with", "be", "about"
+        );
+
+        for (String token : tokens) {
+            if (token.length() > 1 && !ignoredWords.contains(token)) {
+                words.add(token);
+            }
+        }
+
+        return words;
     }
 
     private List<String> parseCsvLine(String line) {
