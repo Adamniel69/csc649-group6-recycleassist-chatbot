@@ -33,8 +33,6 @@ It also covers recycling practices, waste preparation, GPS, geolocation, recycli
 | Member 3 | Nurman | Backend Developer / Model Integrator |
 | Member 4 | Arif  | Domain Specialist |
 
-Replace the sample details with your actual group members and their assigned roles.
-
 ## 4. Technologies Used
 
 | Component | Technology |
@@ -102,7 +100,7 @@ The chatbot follows a simple user-request and response process.
 1. Clone this repository:
 
    ```bash
-   git clone https://github.com/Adamniel69/csc649-groupXX-recycleassist.git
+   git clone https://github.com/Adamniel69/csc649-group6-recycleassist-chatbot.git
    ```
 
 2. Open the project in your Java IDE.
