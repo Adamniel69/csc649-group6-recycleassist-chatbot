@@ -18,26 +18,20 @@
         }
 
         .chat-card {
-            width: min(750px, calc(100% - 32px));
+            width: min(700px, calc(100% - 32px));
             margin: 48px auto;
             padding: 24px;
             background: white;
             border-radius: 14px;
-            box-shadow: 0 8px 28px rgba(0,0,0,.08);
-        }
-
-        .chat-header {
-            padding-bottom: 18px;
-            border-bottom: 1px solid #e5e7eb;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
         }
 
         h1 {
-            margin: 0;
-            font-size: 26px;
+            margin-top: 0;
+            font-size: 25px;
         }
 
         .subtitle {
-            margin-bottom: 0;
             color: #6b7280;
         }
 
@@ -45,16 +39,11 @@
             display: flex;
             flex-direction: column;
             gap: 14px;
-            min-height: 300px;
-            margin-top: 24px;
-            padding: 18px;
-            background: #f9fafb;
-            border: 1px solid #e5e7eb;
-            border-radius: 10px;
+            margin: 24px 0;
         }
 
         .message {
-            max-width: 80%;
+            max-width: 85%;
             padding: 12px 16px;
             border-radius: 12px;
             line-height: 1.5;
@@ -76,44 +65,26 @@
             border-bottom-left-radius: 4px;
         }
 
-        .welcome-message {
-            color: #6b7280;
-            text-align: center;
-            padding: 90px 10px;
-        }
-
-        .answer {
-            margin-top: 16px;
-            padding: 16px;
-            background: #eef2ff;
-            border-radius: 10px;
-            white-space: pre-wrap;
-            overflow-wrap: anywhere;
-        }
-
         .chat-form {
-            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
 
         textarea {
             width: 100%;
-            min-height: 90px;
+            min-height: 100px;
             resize: vertical;
-            padding: 14px;
+            padding: 12px;
             border: 1px solid #d1d5db;
-            border-radius: 10px;
+            border-radius: 8px;
             font: inherit;
         }
 
-        textarea:focus {
-            outline: none;
-            border-color: #4f46e5;
-        }
-
         button {
-            margin-top: 12px;
-            padding: 12px 24px;
-            border: none;
+            align-self: flex-end;
+            padding: 11px 20px;
+            border: 0;
             border-radius: 8px;
             background: #4f46e5;
             color: white;
@@ -124,50 +95,154 @@
         button:hover {
             background: #4338ca;
         }
+
+        .history-controls {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 12px;
+        }
+
+        .clear-button {
+            padding: 8px 12px;
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .clear-button:hover {
+            background: #d1d5db;
+        }
+
+        @media (max-width: 480px) {
+            .chat-card {
+                margin: 20px auto;
+                padding: 18px;
+            }
+
+            .message {
+                max-width: 95%;
+            }
+        }
     </style>
 </head>
 <body>
     <main class="chat-card">
-        <header class="chat-header">
-            <h1>Recycling Assistant</h1>
-            <p class="subtitle">
-                Your AI assistant for waste classification and recycling information.
-            </p>
-        </header>
+        <h1>Recycling Assistant</h1>
+        <p class="subtitle">Ask questions about waste classification and recycling.</p>
 
-        <section class="chat-messages">
-            <div class="welcome-message">
-                <h3>Welcome to Recycling Assistant!</h3>
-                <p>Ask me anything about recycling and waste management.</p>
-            </div>
+        <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
 
-            <%
-                String answer = (String) session.getAttribute("answer");
-                if (answer != null) {
-                    String safeAnswer = answer.replace("&", "&amp;")
-                            .replace("<", "&lt;")
-                            .replace(">", "&gt;")
-                            .replace("\"", "&quot;")
-                            .replace("'", "&#39;");
-            %>
-                <div class="answer">
-                    <strong>Assistant</strong>
-                    <p><%= safeAnswer %></p>
-                </div>
-            <%
-                    session.removeAttribute("answer");
-                }
-            %>
-        </section>
+        <%
+            String answer = (String) session.getAttribute("answer");
+            if (answer != null) {
+                String safeAnswer = answer.replace("&", "&amp;")
+                        .replace("<", "&lt;")
+                        .replace(">", "&gt;")
+                        .replace("\"", "&quot;")
+                        .replace("'", "&#39;");
+        %>
+            <div id="serverAnswer" hidden><%= safeAnswer %></div>
+        <%
+                session.removeAttribute("answer");
+            }
+        %>
 
-        <form class="chat-form" action="ChatbotServlet" method="post">
+        <form id="chatForm" class="chat-form" action="ChatbotServlet" method="post">
             <textarea
+                id="question"
                 name="question"
-                placeholder="Ask a question about recycling..."
+                placeholder="Type your recycling question here..."
                 required></textarea>
-
             <button type="submit">Send Message</button>
         </form>
+
+        <div class="history-controls">
+            <button id="clearHistory" class="clear-button" type="button">
+                Clear Chat History
+            </button>
+        </div>
     </main>
+
+    <script>
+        const historyKey = "recyclingAssistantHistory";
+        const pendingQuestionKey = "recyclingAssistantPendingQuestion";
+        const chatMessages = document.getElementById("chatMessages");
+        const chatForm = document.getElementById("chatForm");
+        const questionInput = document.getElementById("question");
+        const clearHistoryButton = document.getElementById("clearHistory");
+
+        function getHistory() {
+            try {
+                return JSON.parse(localStorage.getItem(historyKey)) || [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function saveHistory(history) {
+            localStorage.setItem(historyKey, JSON.stringify(history));
+        }
+
+        function addMessage(role, text) {
+            const message = document.createElement("div");
+            message.classList.add("message");
+            message.classList.add(
+                role === "user" ? "user-message" : "assistant-message"
+            );
+            message.textContent = text;
+            chatMessages.appendChild(message);
+        }
+
+        function displayHistory() {
+            chatMessages.replaceChildren();
+
+            getHistory().forEach(function (message) {
+                addMessage(message.role, message.text);
+            });
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        chatForm.addEventListener("submit", function () {
+            const question = questionInput.value.trim();
+
+            if (!question) {
+                return;
+            }
+
+            const history = getHistory();
+            history.push({
+                role: "user",
+                text: question
+            });
+
+            saveHistory(history);
+            localStorage.setItem(pendingQuestionKey, question);
+        });
+
+        const serverAnswer = document.getElementById("serverAnswer");
+
+        if (serverAnswer) {
+            const answerText = serverAnswer.textContent.trim();
+
+            if (answerText) {
+                const history = getHistory();
+                history.push({
+                    role: "assistant",
+                    text: answerText
+                });
+                saveHistory(history);
+            }
+
+            localStorage.removeItem(pendingQuestionKey);
+        }
+
+        displayHistory();
+
+        clearHistoryButton.addEventListener("click", function () {
+            localStorage.removeItem(historyKey);
+            localStorage.removeItem(pendingQuestionKey);
+            displayHistory();
+        });
+    </script>
 </body>
 </html>
