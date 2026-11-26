@@ -9,5 +9,3 @@ D07,"Does the recycling symbol mean this item is accepted everywhere?","Explain 
 D08,"Can you identify this item from a photo?","If image classification is unavailable, state that limitation instead of pretending to have analysed an image."
 D09,"Is this item recyclable in my area?","Ask for or refer to the local facility/programme; do not make an unsupported local claim."
 D10,"What should I do with an item outside the supported categories?","State that the system cannot classify it reliably and recommend checking local guidance."
-
----------------------------------------------------------------------------------------------------
