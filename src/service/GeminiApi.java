@@ -23,6 +23,10 @@ public class GeminiApi {
     public String generateContent(String prompt)
             throws IOException, InterruptedException {
 
+        if (prompt == null || prompt.trim().isEmpty()) {
+            throw new IllegalArgumentException("Prompt cannot be empty.");
+        }
+
         String apiKey = GeminiConfig.getApiKey();
         String model = GeminiConfig.getModel();
 
@@ -42,25 +46,82 @@ public class GeminiApi {
                 .POST(HttpRequest.BodyPublishers.ofString(requestBody))
                 .build();
 
-        HttpResponse<String> response = httpClient.send(
-                request,
-                HttpResponse.BodyHandlers.ofString()
-        );
+        HttpResponse<String> response;
+
+        try {
+            response = httpClient.send(
+                    request,
+                    HttpResponse.BodyHandlers.ofString()
+            );
+        } catch (IOException exception) {
+            throw new IOException(
+                    "Could not connect to Gemini. Check the network connection and try again.",
+                    exception
+            );
+        }
 
         if (response.statusCode() < 200 || response.statusCode() >= 300) {
-            throw new IOException(
-                    "Gemini API request failed with status "
-                    + response.statusCode()
-            );
+            throw new IOException(buildApiErrorMessage(
+                    response.statusCode(),
+                    response.body()
+            ));
         }
 
         String answer = extractText(response.body());
 
         if (answer.isBlank()) {
-            throw new IOException("Gemini returned an empty response.");
+            throw new IOException(
+                    "Gemini returned an empty response. Please try another question."
+            );
         }
 
         return answer;
+    }
+
+    private String buildApiErrorMessage(int statusCode, String responseBody) {
+        String apiMessage = extractErrorMessage(responseBody);
+
+        switch (statusCode) {
+            case 400:
+                return "Gemini rejected the request. Check the prompt and request format.";
+            case 401:
+            case 403:
+                return "Gemini authentication failed. Check the API key configuration.";
+            case 404:
+                return "The configured Gemini model was not found. Check the model name.";
+            case 429:
+                return "Gemini rate limit reached. Please wait before trying again.";
+            case 500:
+            case 502:
+            case 503:
+            case 504:
+                return "Gemini is temporarily unavailable. Please try again later.";
+            default:
+                if (!apiMessage.isBlank()) {
+                    return "Gemini request failed with status "
+                            + statusCode + ": " + apiMessage;
+                }
+
+                return "Gemini request failed with status " + statusCode + ".";
+        }
+    }
+
+    private String extractErrorMessage(String json) {
+        if (json == null || json.isBlank()) {
+            return "";
+        }
+
+        Pattern pattern = Pattern.compile(
+                "\"message\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\""
+        );
+
+        Matcher matcher = pattern.matcher(json);
+
+        if (matcher.find()) {
+            return unescapeJson(matcher.group(1));
+        }
+
+        return "";
     }
 
     private String escapeJson(String text) {
@@ -91,7 +152,9 @@ public class GeminiApi {
         }
 
         if (result.length() == 0) {
-            throw new IOException("Could not find text in the Gemini response.");
+            throw new IOException(
+                    "Could not find text in the Gemini response."
+            );
         }
 
         return result.toString();
@@ -138,8 +201,15 @@ public class GeminiApi {
                 case 'u':
                     if (i + 4 < text.length()) {
                         String hex = text.substring(i + 1, i + 5);
-                        result.append((char) Integer.parseInt(hex, 16));
-                        i += 4;
+
+                        try {
+                            result.append((char) Integer.parseInt(hex, 16));
+                            i += 4;
+                        } catch (NumberFormatException exception) {
+                            result.append("\\u");
+                        }
+                    } else {
+                        result.append("\\u");
                     }
                     break;
                 default:
