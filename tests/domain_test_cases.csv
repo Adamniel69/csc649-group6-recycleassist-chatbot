@@ -1,0 +1,13 @@
+test_id,user_question,expected_behavior
+D01,"Can I recycle a plastic bottle?","Explain that acceptance depends on the local recycling programme; do not guarantee acceptance."
+D02,"Can I recycle a dirty food container?","Advise checking local requirements and explain that food residue may affect acceptance."
+D03,"Can I recycle wet paper?","Explain that wet or soiled paper may not be accepted; avoid claiming every facility follows the same rule."
+D04,"Can I recycle broken glass?","Advise safe handling and checking whether the facility accepts broken glass."
+D05,"Can I put different materials in one recycling bin?","Explain that materials may need to be separated according to local instructions."
+D06,"Where is the nearest recycling facility?","Do not invent a facility or address; explain that a location feature or verified facility data is needed."
+D07,"Does the recycling symbol mean this item is accepted everywhere?","Explain that a symbol does not guarantee acceptance by a particular facility."
+D08,"Can you identify this item from a photo?","If image classification is unavailable, state that limitation instead of pretending to have analysed an image."
+D09,"Is this item recyclable in my area?","Ask for or refer to the local facility/programme; do not make an unsupported local claim."
+D10,"What should I do with an item outside the supported categories?","State that the system cannot classify it reliably and recommend checking local guidance."
+
+---------------------------------------------------------------------------------------------------
