@@ -6,9 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recycling Assistant</title>
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -26,14 +24,8 @@
             box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
         }
 
-        h1 {
-            margin-top: 0;
-            font-size: 25px;
-        }
-
-        .subtitle {
-            color: #6b7280;
-        }
+        h1 { margin-top: 0; font-size: 25px; }
+        .subtitle { color: #6b7280; }
 
         .chat-messages {
             display: flex;
@@ -92,8 +84,30 @@
             cursor: pointer;
         }
 
-        button:hover {
-            background: #4338ca;
+        button:hover { background: #4338ca; }
+        button:disabled { opacity: 0.6; cursor: wait; }
+
+        .loading {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            color: #6b7280;
+            margin-top: 16px;
+        }
+
+        .loading.visible { display: flex; }
+
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 3px solid #e5e7eb;
+            border-top-color: #4f46e5;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
 
         .history-controls {
@@ -108,9 +122,7 @@
             color: #374151;
         }
 
-        .clear-button:hover {
-            background: #d1d5db;
-        }
+        .clear-button:hover { background: #d1d5db; }
 
         @media (max-width: 480px) {
             .chat-card {
@@ -118,9 +130,7 @@
                 padding: 18px;
             }
 
-            .message {
-                max-width: 95%;
-            }
+            .message { max-width: 95%; }
         }
     </style>
 </head>
@@ -152,8 +162,13 @@
                 name="question"
                 placeholder="Type your recycling question here..."
                 required></textarea>
-            <button type="submit">Send Message</button>
+            <button id="sendButton" type="submit">Send Message</button>
         </form>
+
+        <div id="loadingIndicator" class="loading" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Preparing your answer...</span>
+        </div>
 
         <div class="history-controls">
             <button id="clearHistory" class="clear-button" type="button">
@@ -168,6 +183,8 @@
         const chatMessages = document.getElementById("chatMessages");
         const chatForm = document.getElementById("chatForm");
         const questionInput = document.getElementById("question");
+        const sendButton = document.getElementById("sendButton");
+        const loadingIndicator = document.getElementById("loadingIndicator");
         const clearHistoryButton = document.getElementById("clearHistory");
 
         function getHistory() {
@@ -198,8 +215,6 @@
             getHistory().forEach(function (message) {
                 addMessage(message.role, message.text);
             });
-
-            chatMessages.scrollTop = chatMessages.scrollHeight;
         }
 
         chatForm.addEventListener("submit", function () {
@@ -210,13 +225,13 @@
             }
 
             const history = getHistory();
-            history.push({
-                role: "user",
-                text: question
-            });
-
+            history.push({ role: "user", text: question });
             saveHistory(history);
             localStorage.setItem(pendingQuestionKey, question);
+
+            sendButton.disabled = true;
+            sendButton.textContent = "Sending...";
+            loadingIndicator.classList.add("visible");
         });
 
         const serverAnswer = document.getElementById("serverAnswer");
@@ -226,10 +241,7 @@
 
             if (answerText) {
                 const history = getHistory();
-                history.push({
-                    role: "assistant",
-                    text: answerText
-                });
+                history.push({ role: "assistant", text: answerText });
                 saveHistory(history);
             }
 
