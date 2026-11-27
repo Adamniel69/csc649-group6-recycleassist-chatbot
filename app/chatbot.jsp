@@ -110,6 +110,18 @@
             to { transform: rotate(360deg); }
         }
 
+        .error-message {
+            display: none;
+            margin-top: 12px;
+            padding: 12px;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        .error-message.visible { display: block; }
+
         .history-controls {
             display: flex;
             justify-content: flex-end;
@@ -165,6 +177,8 @@
             <button id="sendButton" type="submit">Send Message</button>
         </form>
 
+        <div id="errorMessage" class="error-message" role="alert"></div>
+
         <div id="loadingIndicator" class="loading" role="status" aria-live="polite">
             <span class="spinner" aria-hidden="true"></span>
             <span>Preparing your answer...</span>
@@ -185,18 +199,36 @@
         const questionInput = document.getElementById("question");
         const sendButton = document.getElementById("sendButton");
         const loadingIndicator = document.getElementById("loadingIndicator");
+        const errorMessage = document.getElementById("errorMessage");
         const clearHistoryButton = document.getElementById("clearHistory");
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add("visible");
+        }
+
+        function clearError() {
+            errorMessage.textContent = "";
+            errorMessage.classList.remove("visible");
+        }
 
         function getHistory() {
             try {
                 return JSON.parse(localStorage.getItem(historyKey)) || [];
             } catch (error) {
+                showError("Chat history could not be loaded from this browser.");
                 return [];
             }
         }
 
         function saveHistory(history) {
-            localStorage.setItem(historyKey, JSON.stringify(history));
+            try {
+                localStorage.setItem(historyKey, JSON.stringify(history));
+                return true;
+            } catch (error) {
+                showError("Chat history could not be saved in this browser.");
+                return false;
+            }
         }
 
         function addMessage(role, text) {
@@ -217,17 +249,33 @@
             });
         }
 
-        chatForm.addEventListener("submit", function () {
+        chatForm.addEventListener("submit", function (event) {
+            clearError();
+
             const question = questionInput.value.trim();
 
             if (!question) {
+                event.preventDefault();
+                showError("Please enter a question before sending.");
+                questionInput.focus();
                 return;
             }
 
-            const history = getHistory();
-            history.push({ role: "user", text: question });
-            saveHistory(history);
-            localStorage.setItem(pendingQuestionKey, question);
+            try {
+                const history = getHistory();
+                history.push({ role: "user", text: question });
+
+                if (!saveHistory(history)) {
+                    event.preventDefault();
+                    return;
+                }
+
+                localStorage.setItem(pendingQuestionKey, question);
+            } catch (error) {
+                event.preventDefault();
+                showError("Your question could not be saved. Please try again.");
+                return;
+            }
 
             sendButton.disabled = true;
             sendButton.textContent = "Sending...";
@@ -250,10 +298,17 @@
 
         displayHistory();
 
+        questionInput.addEventListener("input", clearError);
+
         clearHistoryButton.addEventListener("click", function () {
-            localStorage.removeItem(historyKey);
-            localStorage.removeItem(pendingQuestionKey);
-            displayHistory();
+            try {
+                localStorage.removeItem(historyKey);
+                localStorage.removeItem(pendingQuestionKey);
+                clearError();
+                displayHistory();
+            } catch (error) {
+                showError("Chat history could not be cleared. Please try again.");
+            }
         });
     </script>
 </body>
