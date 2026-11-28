@@ -1,0 +1,8 @@
+test_id,input,expected_result
+Q01,"What materials can I recycle?",valid
+Q02,"",invalid
+Q03,"   ",invalid
+Q04,"Can I recycle a plastic bottle?",valid
+Q05,"A question containing more than 1000 characters",invalid
+Q06,"Can I recycle paper?",valid
+Q07,"",invalid
