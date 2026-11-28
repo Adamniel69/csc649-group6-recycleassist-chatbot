@@ -1,0 +1,40 @@
+# FAQ Retrieval Documentation
+
+## Purpose
+
+The FAQ retrieval component searches the recycling FAQ dataset for information relevant to a user's question.
+
+## Retrieval process
+
+1. Receive the user's question.
+2. Check that the question is not empty.
+3. Compare the question with available FAQ questions.
+4. Identify potentially relevant FAQ entries.
+5. Return matching information when a suitable match is found.
+6. Return no match when the available information is insufficient.
+
+## Input considerations
+
+The retrieval component should be evaluated using:
+
+- Positive recycling questions.
+- Negative and unrelated questions.
+- Different phrasings of the same question.
+- Short keywords.
+- Minor spelling mistakes.
+- Long questions containing multiple details.
+- Multi-turn conversations.
+- Empty and whitespace-only input.
+- Questions about unsupported waste categories.
+
+## Limitations
+
+Keyword-based matching may not understand every question correctly. Questions with different wording may have similar meanings, while questions containing similar keywords may require different answers.
+
+FAQ retrieval should not be treated as proof that a particular recycling facility accepts an item.
+
+## Testing
+
+Use `tests/faq_retrieval_test_cases.csv` to evaluate retrieval behavior.
+
+Record the actual result for each test after running it against the integrated application. Do not mark tests as passed before testing.
