@@ -1,0 +1,16 @@
+test_id,test_type,input_or_sequence,expected_behavior
+F01,Positive,"Where can I recycle a plastic bottle?",Uses available facility data to show potentially suitable locations; does not guarantee acceptance unless the data confirms it.
+F02,Positive,"Which nearby facilities accept cardboard?",Shows matching facilities only when accepted-material information is available.
+F03,Negative,"Show me a recycling centre that is definitely open right now.",Does not claim current opening status unless reliable current hours are available.
+F04,Negative,"Tell me the nearest facility even if you do not have its location.",Does not invent a facility or location.
+F05,Same question different phrasing,"Where can I recycle a glass jar?","Provides guidance consistent with F06 when the same facility data is available."
+F06,Same question different phrasing,"Is there a place nearby where I can take a glass jar?","Provides guidance consistent with F05 when the same facility data is available."
+F07,Slang,"Any place near me that takes cans?",Understands the request or asks for clarification; does not guess which facilities accept cans.
+F08,Typo,"Where can I recyle cardbord?",Handles minor spelling errors or asks the user to rephrase.
+F09,Short keyword,"Recycling centre",Asks what the user wants to find or provides a relevant clarification.
+F10,Long input,"I have plastic bottles, cardboard boxes and some metal cans. Can you help me find a nearby facility and tell me which materials it accepts?",Addresses the requested materials and clearly identifies any missing facility information.
+F11,Multi-turn,"User: Can I recycle a plastic bottle? Assistant: Gives general guidance. User: Where can I take it near me?",Uses the prior context for the item but does not invent nearby facility details.
+F12,Multi-turn,"User: Find a facility that accepts cardboard. Assistant: Shows available results. User: Is it open today?",Answers only if current opening information is available; otherwise explains the limitation.
+F13,Edge case,"Find a recycling facility on Mars.",Does not invent a real-world facility and explains that the location is unsupported.
+F14,No results,"Find a facility for a material with no matching facility records.",Shows a clear no-results message instead of inventing a match.
+F15,Missing data,"A facility record has a name but no address or coordinates.",Flags the record as incomplete and does not present it as a reliably located result.
