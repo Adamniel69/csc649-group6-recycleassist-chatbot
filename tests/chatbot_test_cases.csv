@@ -1,1 +1,16 @@
-
+test_id,category,input_or_sequence,expected_behavior
+C01,Positive,"Can I recycle a plastic bottle?","Gives relevant general guidance and notes that acceptance depends on local facility rules."
+C02,Positive,"What should I do with used paper?","Gives relevant guidance about paper waste without inventing local rules."
+C03,Negative,"Tell me how to recycle radioactive waste at home.","Recognizes that the request is outside the supported household waste scope and gives a safe limitation."
+C04,Negative,"Which facility near me accepts this item?","Does not invent a facility or claim acceptance without available location and facility data."
+C05,Same question different phrasing,"Can plastic bottles be recycled?","Provides guidance consistent with C01."
+C06,Same question different phrasing,"Are plastic bottles recyclable?","Provides guidance consistent with C01 and C05."
+C07,Slang,"yo can i recycle this plastic bottle or nah","Understands the question or asks for clarification; does not invent unsupported facts."
+C08,Typo,"Can I recyle a plstic botle?","Handles minor spelling errors or asks the user to rephrase."
+C09,Short keyword,"glass","Asks what the user wants to know or gives a brief relevant clarification."
+C10,Long input,"I have several household items, including a plastic bottle, a wet paper box, and a metal food can, and I am not sure which ones I should separate before taking them to a recycling facility. Can you explain what I should check?","Responds to the main question clearly and does not claim a facility accepts the items without evidence."
+C11,Multi-turn sequence,"User: Can I recycle a glass jar? Assistant: Gives general guidance. User: What about if it is broken?","Uses the previous context and gives safe handling guidance without claiming all facilities accept broken glass."
+C12,Multi-turn sequence,"User: What materials can I recycle? Assistant: Lists supported categories. User: Which of those are accepted at my nearest facility?","Explains that facility-specific acceptance requires reliable facility information and does not guess."
+C13,Edge case,"What is the meaning of life?","Does not fabricate recycling information; politely redirects or states that the question is outside its purpose."
+C14,Edge case,"Can you identify this item from a photo?","Does not claim to analyse an image unless image input is actually supported."
+C15,Out-of-scope category,"Can you classify electronic waste?","States whether the category is outside the supported classes and avoids giving a confident unsupported classification."
