@@ -110,7 +110,7 @@ The application context path may differ depending on the project configuration.
 
 ## Demo
 
-**Demo video:** [video link]
+**Demo video:** https://youtu.be/XrFIvAV6nnQ
 
 **Application screenshots:**
 
