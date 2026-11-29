@@ -1,0 +1,13 @@
+Test ID,Quality Check,Description,Expected Result,Actual Result,Status
+Q01,Clear question,Question is easy for users to understand,Question uses clear language,Not tested,Not tested
+Q02,Clear answer,Answer explains the recycling guidance,Answer is understandable,Not tested,Not tested
+Q03,Duplicate questions,Check whether two questions ask the same thing,Duplicate entries are identified,Not tested,Not tested
+Q04,Contradictory answers,Check whether answers provide conflicting guidance,Conflicting information is identified,Not tested,Not tested
+Q05,Unsupported claims,Check whether an answer makes unsupported recycling claims,Unsupported claims are removed or corrected,Not tested,Not tested
+Q06,Facility acceptance,Check whether an answer assumes every facility accepts an item,Answer includes appropriate acceptance limitations,Not tested,Not tested
+Q07,Material separation,Check whether answers distinguish different waste materials,Material guidance is clear,Not tested,Not tested
+Q08,Contaminated materials,Check guidance for dirty or contaminated waste,Answer explains relevant limitations,Not tested,Not tested
+Q09,Unusual waste items,Check guidance for items outside supported categories,Answer avoids unsupported classification,Not tested,Not tested
+Q10,Source reliability,Check whether recycling guidance has a reliable supporting source,Source information is recorded,Not tested,Not tested
+Q11,Outdated information,Check whether guidance depends on outdated rules,Information is reviewed for relevance,Not tested,Not tested
+Q12,Consistent terminology,Check whether the same waste category uses consistent wording,Terminology is consistent,Not tested,Not tested
