@@ -12,14 +12,23 @@ public class ChatbotAiService {
         this.promptService = new PromptService();
     }
 
-    public String answerQuestion(String question, String faqContext)
+    public String answerQuestion(
+            String question,
+            String faqContext,
+            String conversationHistory)
             throws IOException, InterruptedException {
 
         if (question == null || question.trim().isEmpty()) {
-            throw new IllegalArgumentException("Question cannot be empty.");
+            throw new IllegalArgumentException(
+                    "Question cannot be empty."
+            );
         }
 
-        String prompt = promptService.buildPrompt(question, faqContext);
+        String prompt = promptService.buildPrompt(
+                question,
+                faqContext,
+                conversationHistory
+        );
 
         return geminiApi.generateContent(prompt);
     }
