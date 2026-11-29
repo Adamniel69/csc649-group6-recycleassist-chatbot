@@ -2,7 +2,7 @@ package config;
 
 public final class GeminiConfig {
 
-    private static final String MODEL = "gemini-2.5-flash-lite";
+    private static final String MODEL = "gemini-3.5-flash-lite";
 
     private GeminiConfig() {
     }
