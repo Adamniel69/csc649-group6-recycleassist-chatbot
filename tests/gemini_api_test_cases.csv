@@ -1,0 +1,13 @@
+Test ID,Test Scenario,Input,Expected Result,Actual Result,Status
+G01,Normal question,How do I recycle plastic bottles?,Gemini returns a relevant recycling answer,Not tested,Not tested
+G02,Empty prompt,Empty string,Request is rejected before calling Gemini,Not tested,Not tested
+G03,Long prompt,Question containing more than 1000 characters,Request is handled without crashing,Not tested,Not tested
+G04,Special characters,Can I recycle a bottle with a # symbol?,Special characters are transmitted correctly,Not tested,Not tested
+G05,Invalid API key,Use an invalid Gemini API key,Authentication error is handled,Not tested,Not tested
+G06,Missing API key,Remove GEMINI_API_KEY environment variable,Configuration error is reported,Not tested,Not tested
+G07,Rate limit,Send requests until the API returns a rate limit error,Rate limit message is returned,Not tested,Not tested
+G08,Network failure,Disconnect internet before sending a request,Connection error is handled,Not tested,Not tested
+G09,Empty Gemini response,Receive a response without generated text,Empty response is rejected,Not tested,Not tested
+G10,Unsupported topic,Who won the football match yesterday?,Assistant follows the recycling domain restrictions,Not tested,Not tested
+G11,Multiple questions,Can I recycle paper and plastic together?,Gemini provides a relevant answer without inventing rules,Not tested,Not tested
+G12,FAQ-supported question,Can wet paper be recycled?,Gemini uses the supplied FAQ information,Not tested,Not tested
