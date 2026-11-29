@@ -1,0 +1,19 @@
+
+PROJECT: RecycleAssist
+
+Runtime Requirements:
+- JDK 17 or later
+- Apache Tomcat 10.1 or later
+- Jakarta Servlet API 6.0 or compatible version
+- Google Gemini API access
+- Internet connection for Gemini API requests
+
+Java Features Used:
+- Java HttpClient
+- Java InputStream and File I/O
+- Java Collections Framework
+- Java Servlet API
+- Java Server Pages (JSP)
+
+External Python packages:
+- None
