@@ -14,17 +14,20 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.List;
 
 @WebServlet("/ChatbotServlet")
 public class ChatbotServlet extends HttpServlet {
 
     private final FaqService faqService = new FaqService();
-    private final ChatbotAiService chatbotAiService = new ChatbotAiService();
+    private final ChatbotAiService chatbotAiService =
+            new ChatbotAiService();
 
     @Override
-    protected void doPost(HttpServletRequest request,
-                          HttpServletResponse response)
+    protected void doPost(
+            HttpServletRequest request,
+            HttpServletResponse response)
             throws ServletException, IOException {
 
         request.setCharacterEncoding("UTF-8");
@@ -32,18 +35,35 @@ public class ChatbotServlet extends HttpServlet {
         String question = request.getParameter("question");
         HttpSession session = request.getSession();
 
-        String validationError = QuestionValidator.validate(question);
+        String validationError =
+                QuestionValidator.validate(question);
 
         if (validationError != null) {
             session.setAttribute("answer", validationError);
+
             response.sendRedirect(
                     request.getContextPath() + "/app/chatbot.jsp"
             );
             return;
         }
 
-        try (InputStream datasetStream = getServletContext()
-                .getResourceAsStream("/data/recycling_faq.csv")) {
+        @SuppressWarnings("unchecked")
+        List<String> conversationHistory =
+                (List<String>) session.getAttribute(
+                        "conversationHistory"
+                );
+
+        if (conversationHistory == null) {
+            conversationHistory = new ArrayList<>();
+        }
+
+        String historyContext = conversationHistory.isEmpty()
+                ? "No previous messages."
+                : String.join("\n", conversationHistory);
+
+        try (InputStream datasetStream =
+                getServletContext().getResourceAsStream(
+                        "/data/recycling_faq.csv")) {
 
             if (datasetStream == null) {
                 throw new IOException(
@@ -71,7 +91,21 @@ public class ChatbotServlet extends HttpServlet {
 
             String answer = chatbotAiService.answerQuestion(
                     question,
-                    faqContext
+                    faqContext,
+                    historyContext
+            );
+
+            conversationHistory.add("User: " + question);
+            conversationHistory.add("Assistant: " + answer);
+
+            // Keep only the latest 20 messages (10 exchanges).
+            while (conversationHistory.size() > 20) {
+                conversationHistory.remove(0);
+            }
+
+            session.setAttribute(
+                    "conversationHistory",
+                    conversationHistory
             );
 
             session.setAttribute("answer", answer);
