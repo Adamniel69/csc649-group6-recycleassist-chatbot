@@ -1,0 +1,50 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Java compiled files
+*.class
+*.jar
+*.war
+*.ear
+
+# Build output
+build/
+dist/
+target/
+out/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/build/
+.nb-gradle/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+logs/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Large model and dataset files
+*.h5
+*.keras
+*.onnx
+*.pt
+*.pth
