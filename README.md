@@ -1,129 +1,146 @@
-
 # RecycleAssist – Recycling Assistant Chatbot
 
-## 1. Project Overview
+RecycleAssist is an AI-powered recycling chatbot that helps users understand waste categories, recycling methods, and proper waste disposal through natural-language questions.
 
-RecycleAssist is a domain-specific chatbot developed to provide information about waste classification and recycling. It helps users understand different types of waste, learn how to prepare recyclable materials, and understand how to find nearby recycling facilities.
+## Team
 
-This project is based on the FYP titled **"AI-Based Mobile Application for Waste Classification and Recycling Facility Location Using CNN and Geolocation."**
-
-The chatbot uses Google's Gemini API to generate responses based on a custom recycling FAQ dataset.
-
-## 2. Project Domain
-
-The domain of this project is waste management and recycling.
-
-The chatbot focuses on six waste categories:
-
-1. Plastic
-2. Paper
-3. Cardboard
-4. Glass
-5. Metal
-6. Organic waste
-
-It also covers recycling practices, waste preparation, GPS, geolocation, recycling facilities, and general waste management information.
-
-## 3. Team Members
-
-| Name | GitHub Username | Role |
+| Name | GitHub username | Role |
 |---|---|---|
-| Member 1 | Adam | Project Leader / Backend |
-| Member 2 | Raja | Frontend Developer |
-| Member 3 | Nurman | Backend Developer / Model Integrator |
-| Member 4 | Arif  | Domain Specialist |
+| Adam | `Adamniel69` | Project Leader / Backend Developer |
+| Raja | `Auriniadelio` | Frontend Developer |
+| Nurman | `nurman-aiman` | Backend Developer / Model Integrator |
+| Arif | `arif-fahmi17` | Domain Specialist |
 
-## 4. Technologies Used
+## Domain and dataset
 
-| Component | Technology |
-|---|---|
-| Programming Language | Java |
-| Frontend | JSP, HTML, CSS, JavaScript |
-| Backend | Java Servlet |
-| AI Model | Google Gemini API |
-| Dataset | CSV |
-| Web Server | Apache Tomcat |
-| Version Control | Git and GitHub |
+RecycleAssist focuses on waste management and recycling information.
 
-## 5. Dataset Description
+The project uses a custom CSV dataset named `recycling_faq.csv`, containing approximately 50 question-and-answer pairs covering six waste categories:
 
-The chatbot uses a custom CSV dataset named `recycling_faq.csv`.
-
-The dataset contains 41 question-and-answer pairs related to waste classification and recycling.
-
-The questions cover:
-- General waste classification
-- Plastic waste
-- Paper and cardboard waste
-- Glass waste
-- Metal waste
+- Plastic
+- Paper
+- Cardboard
+- Glass
+- Metal
 - Organic waste
-- Recycling practices
-- Recycling facility information
-- GPS and geolocation
-- CNN-based waste classification
 
-The dataset was manually prepared using general recycling knowledge and the defined scope of the project.
+The dataset was manually prepared using general recycling knowledge. It provides information about waste classification, recycling methods, and preparation before recycling. The dataset source and preparation details are documented in `data/DATA_SOURCE.md`.
 
-## 6. Model Details
+## Architecture
 
-This project uses Google's Gemini API to generate chatbot responses.
+RecycleAssist uses a Java web application architecture. Users submit questions through the chatbot interface. The backend retrieves relevant information from the FAQ dataset and sends the question and retrieved context to the Gemini API. The generated response is then displayed to the user.
 
-The Gemini model receives the user's question together with relevant information retrieved from the custom recycling FAQ dataset.
+**System workflow:**
 
-The dataset provides reference information to help the chatbot answer questions related to waste classification and recycling.
+```mermaid
+flowchart TD
+    A[User] --> B[Chatbot Interface]
+    B --> C[Java Servlet]
+    C --> D[FAQ Retrieval Service]
+    D --> E[Recycling FAQ CSV]
+    E --> F[Relevant FAQ Context]
+    F --> G[Prompt Service]
+    C --> G
+    G --> H[Gemini API]
+    H --> I[Generated Response]
+    I --> C
+    C --> B
+    B --> A
+```
 
-The chatbot does not directly perform image classification. Image classification using a Convolutional Neural Network (CNN) is part of the proposed mobile application in the FYP.
+**Main components:**
 
-## 7. System Architecture
+- **Frontend:** JSP, HTML, CSS and JavaScript.
+- **Backend:** Java Jakarta Servlet.
+- **Dataset:** Custom CSV recycling FAQ.
+- **Retrieval:** Keyword-based FAQ matching.
+- **AI integration:** Google Gemini API.
+- **Server:** Apache Tomcat.
 
-The chatbot follows a simple user-request and response process.
+## Model
 
-1. The user enters a question through the chatbot interface.
-2. The backend receives the question.
-3. The system searches the recycling FAQ dataset for relevant information.
-4. The retrieved information is provided to the Gemini API as context.
-5. Gemini generates a response.
-6. The response is displayed on the chatbot interface.
+RecycleAssist uses the Google Gemini API for natural-language response generation.
 
-## 8. How to Run the Project
+**Configured model:** `gemini-3.5-flash-lite`
+
+The model is used because it supports conversational responses and can process the user's question together with relevant FAQ information.
+
+**Main configuration:**
+
+| Parameter | Configuration |
+|---|---|
+| AI provider | Google Gemini API |
+| Model | `gemini-3.5-flash-lite` |
+| API endpoint | Gemini `generateContent` |
+| Retrieval method | Keyword-based FAQ matching |
+| Dataset format | CSV |
+| Conversation context | FAQ information and current user question |
+
+The application uses the API's default generation settings unless otherwise configured. The API key is loaded through the `GEMINI_API_KEY` environment variable and is not stored in the source code.
+
+## How to run
 
 ### Requirements
 
-- Java Development Kit (JDK) 17 or later
-- Apache Tomcat 10 or later
+- JDK 17 or later
+- Apache Tomcat 10.1 or later
+- NetBeans IDE
 - Internet connection
 - Google Gemini API key
 
-### Setup Instructions
+### Setup
 
-1. Clone this repository:
+1. Clone or download this GitHub repository.
+2. Open the `RecycleAssist` project in NetBeans.
+3. Configure Apache Tomcat as the project's server.
+4. Make sure `recycling_faq.csv` is located in the application's `data` folder.
+5. Obtain a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
+6. Set the `GEMINI_API_KEY` environment variable in your operating system.
+7. Restart NetBeans so the environment variable is available.
+8. Right-click the project and select **Clean and Build**.
+9. Select **Run** to start the application.
 
-   ```bash
-   git clone https://github.com/Adamniel69/csc649-group6-recycleassist-chatbot.git
-   ```
+Open the application in your browser:
 
-2. Open the project in your Java IDE.
+`http://localhost:8080/RecycleAssist/`
 
-3. Configure the project to use Apache Tomcat.
+The application context path may differ depending on the project configuration.
 
-4. Obtain a Gemini API key from Google AI Studio:
+**Note:** This project uses a Java environment variable for API configuration. A `.env` file is not required by the current implementation. Never upload your actual API key to GitHub.
 
-   https://aistudio.google.com/
+## Demo
 
-5. Set the `GEMINI_API_KEY` environment variable with your API key.
+**Demo video:** [video link]
 
-6. Configure the application to access the `data/recycling_faq.csv` dataset.
+**Application screenshots:**
 
-7. Run the application using Apache Tomcat.
+- <img width="811" height="435" alt="image" src="https://github.com/user-attachments/assets/7f5676f2-bde4-4094-aedf-18ae21292d37" />
 
-8. Open the chatbot page in your browser.
+- <img width="749" height="660" alt="image" src="https://github.com/user-attachments/assets/436f5f96-9362-4caf-aadf-277bb5577195" />
 
-## 9. Limitations
+- <img width="737" height="905" alt="image" src="https://github.com/user-attachments/assets/1ace4fa1-6ec6-4b21-92ad-194c36138265" />
 
-- The chatbot focuses only on waste classification and recycling-related questions.
-- The quality of responses depends on the information provided by the dataset and Gemini API.
-- Recycling rules may differ between facilities and locations.
-- The chatbot does not guarantee that a particular recycling facility accepts a specific material.
-- The chatbot does not classify uploaded waste images.
-- An internet connection is required to communicate with the Gemini API.
+
+## Limitations
+
+- The chatbot depends on the information available in its custom FAQ dataset.
+- Keyword-based retrieval may fail to identify relevant information when users use unusual wording, spelling mistakes, or unfamiliar terms.
+- Gemini may generate inaccurate or incomplete responses despite the FAQ context.
+- The chatbot cannot guarantee that a recycling facility accepts a particular material.
+- The current chatbot interface accepts text questions and does not perform CNN-based image classification.
+- Real-time recycling facility information and geolocation services are not included in the current chatbot implementation.
+- The application requires an internet connection and a valid Gemini API key.
+- Conversation history is not permanently stored in a database. Any session-based memory depends on the current implementation and session lifetime.
+
+## GenAI use
+
+**Google Gemini API**
+- Generates natural-language responses to users' recycling questions.
+- Uses the retrieved FAQ information as context when answering questions.
+
+**ChatGPT**
+- Assisted with Java JSP and Servlet development.
+- Helped with debugging, code integration, and API configuration.
+- Assisted with prompt design, testing procedures, and project documentation.
+
+GenAI tools were used as development assistance. The project code, dataset integration, and application behaviour were reviewed and tested by the team.
