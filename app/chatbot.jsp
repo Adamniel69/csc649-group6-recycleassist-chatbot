@@ -1,3 +1,4 @@
+
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
@@ -286,148 +287,195 @@
     const historyKey = "recyclingAssistantHistory";
     const pendingQuestionKey = "recyclingAssistantPendingQuestion";
 
-    const chatMessages = document.getElementById("chatMessages");
-    const chatForm = document.getElementById("chatForm");
-    const questionInput = document.getElementById("question");
-    const sendButton = document.getElementById("sendButton");
-    const loadingIndicator = document.getElementById("loadingIndicator");
-    const errorMessage = document.getElementById("errorMessage");
-    const clearHistoryButton = document.getElementById("clearHistory");
-    const characterCount = document.getElementById("characterCount");
+    const contextPath = "${pageContext.request.contextPath}";
 
-    function showError(message) {
-        errorMessage.textContent = message;
-        errorMessage.classList.add("visible");
-    }
+    // Detect whether the user refreshed the page.
+    const navigationEntry =
+        performance.getEntriesByType("navigation")[0];
 
-    function clearError() {
-        errorMessage.textContent = "";
-        errorMessage.classList.remove("visible");
-    }
+    const isPageRefresh =
+        navigationEntry && navigationEntry.type === "reload";
 
-    function getHistory() {
-        try {
-            const history = JSON.parse(localStorage.getItem(historyKey));
-            return Array.isArray(history) ? history : [];
-        } catch (error) {
-            showError("Chat history could not be loaded from this browser.");
-            return [];
-        }
-    }
+    // A refresh starts a completely new conversation.
+    if (isPageRefresh) {
 
-    function saveHistory(history) {
-        try {
-            localStorage.setItem(historyKey, JSON.stringify(history));
-            return true;
-        } catch (error) {
-            showError("Chat history could not be saved in this browser.");
-            return false;
-        }
-    }
+        localStorage.removeItem(historyKey);
+        localStorage.removeItem(pendingQuestionKey);
 
-    function addMessage(role, text) {
-        const message = document.createElement("div");
-
-        message.classList.add("message");
-        message.classList.add(
-            role === "user" ? "user-message" : "assistant-message"
+        window.location.replace(
+            contextPath + "/NewChatServlet"
         );
 
-        message.textContent = text;
-        chatMessages.appendChild(message);
-    }
+    } else {
 
-    function displayHistory() {
-        chatMessages.replaceChildren();
+        const chatMessages = document.getElementById("chatMessages");
+        const chatForm = document.getElementById("chatForm");
+        const questionInput = document.getElementById("question");
+        const sendButton = document.getElementById("sendButton");
+        const loadingIndicator =
+            document.getElementById("loadingIndicator");
+        const errorMessage = document.getElementById("errorMessage");
+        const clearHistoryButton =
+            document.getElementById("clearHistory");
+        const characterCount =
+            document.getElementById("characterCount");
 
-        getHistory().forEach(function(message) {
-            if (message && typeof message.text === "string") {
-                addMessage(message.role, message.text);
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add("visible");
+        }
+
+        function clearError() {
+            errorMessage.textContent = "";
+            errorMessage.classList.remove("visible");
+        }
+
+        function getHistory() {
+            try {
+                const history = JSON.parse(
+                    localStorage.getItem(historyKey)
+                );
+
+                return Array.isArray(history) ? history : [];
+
+            } catch (error) {
+                showError(
+                    "Chat history could not be loaded from this browser."
+                );
+                return [];
             }
-        });
-    }
-
-    function updateCharacterCount() {
-        characterCount.textContent =
-            questionInput.value.length + " / 1000 characters";
-    }
-
-    chatForm.addEventListener("submit", function(event) {
-        clearError();
-
-        const question = questionInput.value.trim();
-
-        if (!question) {
-            event.preventDefault();
-            showError("Please enter a question before sending.");
-            questionInput.focus();
-            return;
         }
 
-        const history = getHistory();
+        function saveHistory(history) {
+            try {
+                localStorage.setItem(
+                    historyKey,
+                    JSON.stringify(history)
+                );
 
-        history.push({
-            role: "user",
-            text: question
-        });
+                return true;
 
-        if (!saveHistory(history)) {
-            event.preventDefault();
-            return;
+            } catch (error) {
+                showError(
+                    "Chat history could not be saved in this browser."
+                );
+                return false;
+            }
         }
 
-        try {
-            localStorage.setItem(pendingQuestionKey, question);
-        } catch (error) {
-            event.preventDefault();
-            showError("Your question could not be saved. Please try again.");
-            return;
+        function addMessage(role, text) {
+            const message = document.createElement("div");
+
+            message.classList.add("message");
+            message.classList.add(
+                role === "user"
+                    ? "user-message"
+                    : "assistant-message"
+            );
+
+            message.textContent = text;
+            chatMessages.appendChild(message);
         }
 
-        sendButton.disabled = true;
-        sendButton.textContent = "Sending...";
-        loadingIndicator.classList.add("visible");
-    });
+        function displayHistory() {
+            chatMessages.replaceChildren();
 
-    const serverAnswer = document.getElementById("serverAnswer");
+            getHistory().forEach(function(message) {
+                if (message && typeof message.text === "string") {
+                    addMessage(message.role, message.text);
+                }
+            });
+        }
 
-    if (serverAnswer) {
-        const answerText = serverAnswer.textContent.trim();
+        function updateCharacterCount() {
+            characterCount.textContent =
+                questionInput.value.length + " / 1000 characters";
+        }
 
-        if (answerText) {
+        // Submit a question without clearing the existing conversation.
+        chatForm.addEventListener("submit", function(event) {
+            clearError();
+
+            const question = questionInput.value.trim();
+
+            if (!question) {
+                event.preventDefault();
+                showError("Please enter a question before sending.");
+                questionInput.focus();
+                return;
+            }
+
             const history = getHistory();
 
             history.push({
-                role: "assistant",
-                text: answerText
+                role: "user",
+                text: question
             });
 
-            saveHistory(history);
+            if (!saveHistory(history)) {
+                event.preventDefault();
+                return;
+            }
+
+            try {
+                localStorage.setItem(
+                    pendingQuestionKey,
+                    question
+                );
+
+            } catch (error) {
+                event.preventDefault();
+                showError(
+                    "Your question could not be saved. Please try again."
+                );
+                return;
+            }
+
+            sendButton.disabled = true;
+            sendButton.textContent = "Sending...";
+            loadingIndicator.classList.add("visible");
+        });
+
+        // Display the response returned by the servlet.
+        const serverAnswer =
+            document.getElementById("serverAnswer");
+
+        if (serverAnswer) {
+            const answerText = serverAnswer.textContent.trim();
+
+            if (answerText) {
+                const history = getHistory();
+
+                history.push({
+                    role: "assistant",
+                    text: answerText
+                });
+
+                saveHistory(history);
+            }
+
+            localStorage.removeItem(pendingQuestionKey);
         }
 
-        localStorage.removeItem(pendingQuestionKey);
-    }
+        displayHistory();
 
-    displayHistory();
+        questionInput.addEventListener("input", function() {
+            clearError();
+            updateCharacterCount();
+        });
 
-    questionInput.addEventListener("input", function() {
-        clearError();
-        updateCharacterCount();
-    });
+        // Clear browser history and destroy the Java session.
+        clearHistoryButton.addEventListener("click", function() {
 
-    clearHistoryButton.addEventListener("click", function() {
-        try {
             localStorage.removeItem(historyKey);
             localStorage.removeItem(pendingQuestionKey);
 
-            clearError();
-            displayHistory();
-        } catch (error) {
-            showError("Chat history could not be cleared. Please try again.");
-        }
-    });
+            window.location.href =
+                contextPath + "/NewChatServlet";
+        });
 
-    updateCharacterCount();
+        updateCharacterCount();
+    }
 </script>
 
 </body>
