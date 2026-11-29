@@ -168,7 +168,9 @@
             }
         %>
 
-        <form id="chatForm" class="chat-form" action="ChatbotServlet" method="post">
+       <form id="chatForm" class="chat-form"
+      action="${pageContext.request.contextPath}/ChatbotServlet"
+      method="post">
             <textarea
                 id="question"
                 name="question"
